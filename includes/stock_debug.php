@@ -29,8 +29,10 @@ function vs_stock_debug_line(WC_Product $product): string
 // Builds one message covering a product and any variations.
 function vs_stock_debug_message(WC_Product $product): string
 {
-	$lines = ['<strong>Stock debug (Vital Stock)</strong>', vs_stock_debug_line($product)];
-	$children = $product->is_type('variable') ? $product->get_children() : [];
+	$is_variable = $product->is_type('variable');
+	$label = $is_variable ? 'Main product: ' : '';
+	$lines = ['<strong>Stock debug (Vital Stock)</strong>', $label . vs_stock_debug_line($product)];
+	$children = $is_variable ? $product->get_children() : [];
 
 	foreach (array_filter(array_map('wc_get_product', $children)) as $variation) {
 		$lines[] = esc_html($variation->get_name()) . ': ' . vs_stock_debug_line($variation);

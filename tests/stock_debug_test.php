@@ -16,7 +16,7 @@ assert(vs_stock_debug_message($non_seed) === $heading . '<br>non-seed, limit 0, 
 fake_product(['id' => 11, 'type' => 'variation', 'name' => 'Shirt <S>', 'quantity' => 2]);
 $shirt = fake_product(['id' => 10, 'type' => 'variable', 'manage_stock' => false, 'children' => [11, 999]]);
 assert(vs_stock_debug_message($shirt) === $heading
-	. '<br>stock not managed'
+	. '<br>Main product: stock not managed'
 	. '<br>Shirt &lt;S&gt;: non-seed, limit 0, 2 in stock');
 
 foreach ([['yes', true, true], ['yes', false, false], ['no', true, false], ['no', false, false]] as [$option, $staff, $expected]) {
