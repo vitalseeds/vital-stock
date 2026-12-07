@@ -38,4 +38,13 @@ assert(vs_filter_stock_email(true, 999) === true);
 assert(vs_filter_stock_email(false, 6) === false);
 assert(vs_filter_stock_email(true, 5) === true);
 
+// WooCommerce gives a variable parent's attributes as objects, a variation's as strings.
+$variable = fake_product([
+	'id' => 7, 'type' => 'variable', 'quantity' => 8,
+	'attributes' => ['pa_size' => new stdClass()],
+], [276]);
+vs_apply_stock_status($variable);
+assert($variable->status === 'outofstock');
+assert(vs_product_group($variable) === 'seed regular');
+
 echo "OK\n";

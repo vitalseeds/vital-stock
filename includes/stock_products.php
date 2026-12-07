@@ -23,6 +23,17 @@ function vs_is_seed_product(WC_Product $product): bool
 	return false;
 }
 
+// Returns a variation's size, or '' for any other product.
+function vs_variation_size(WC_Product $product): string
+{
+	// Only variations give attributes as strings; parent products give WC_Product_Attribute objects.
+	if (!$product->is_type('variation')) {
+		return '';
+	}
+
+	return (string) ($product->get_attributes()['pa_size'] ?? '');
+}
+
 // Returns the product's stock group.
 function vs_product_group(WC_Product $product): string
 {
@@ -30,7 +41,7 @@ function vs_product_group(WC_Product $product): string
 		vs_is_seed_product($product),
 		$product->is_type('variation'),
 		$product->get_manage_stock(),
-		(string) ($product->get_attributes()['pa_size'] ?? '')
+		vs_variation_size($product)
 	);
 }
 
