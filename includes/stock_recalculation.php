@@ -1,4 +1,5 @@
 <?php
+// Reapplies stock statuses in the background after threshold or category changes.
 
 if (!defined('ABSPATH')) {
 	exit;
@@ -6,12 +7,14 @@ if (!defined('ABSPATH')) {
 
 const VS_RECALCULATION_BATCH_SIZE = 100;
 
+// Queues a fresh recalculation of all products.
 function vs_start_stock_recalculation(): void
 {
 	as_unschedule_all_actions('vs_recalculate_stock_batch');
 	as_enqueue_async_action('vs_recalculate_stock_batch', [1]);
 }
 
+// Recalculates one page of products and queues the next.
 function vs_recalculate_stock_batch(int $page): void
 {
 	$ids = get_posts([
@@ -34,6 +37,7 @@ function vs_recalculate_stock_batch(int $page): void
 }
 add_action('vs_recalculate_stock_batch', 'vs_recalculate_stock_batch');
 
+// Saves a product if its stored status is wrong.
 function vs_recalculate_product(int $product_id): void
 {
 	$product = wc_get_product($product_id);
@@ -49,6 +53,7 @@ function vs_recalculate_product(int $product_id): void
 }
 add_action('vs_recalculate_product', 'vs_recalculate_product');
 
+// Queues a product and its variations when its categories change.
 function vs_recalculate_on_category_change($object_id, $terms, $tt_ids, $taxonomy, $append, $old_tt_ids): void
 {
 	if ($taxonomy !== 'product_cat' || get_post_type($object_id) !== 'product') {

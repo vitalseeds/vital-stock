@@ -14,7 +14,7 @@
 
 - Keep complexity to a minimum; build only what the spec asks for.
 - Separate concerns into files under `includes/`; small, clearly named functions with the `vs_` prefix.
-- Comments follow `../.agents/skills/minimalist-code-commenting/SKILL.md`: none by default, only a non-obvious why, one line (two at most), no docblocks or section headers. Read it before writing code.
+- Comments follow `../.agents/skills/minimalist-code-commenting/SKILL.md`: plus, per the owner, a purpose comment atop each include and on each function (prefer one line); otherwise only a non-obvious why; no docblocks or section headers. Read it before writing code.
 - Do not reuse `vs_product_is_tshirt`, `vs_clothing_stock_notification`, `vs_get_clothing_is_in_stock`, `vs_clothing_stock_notice`.
 - Leave `includes/wholesale_coupon.php` alone. Keep the plugin header. Do not change the tweaks plugin.
 - Seeds category: term ID `276`, in one constant, including subcategories.

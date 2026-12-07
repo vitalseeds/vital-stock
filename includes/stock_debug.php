@@ -1,14 +1,17 @@
 <?php
+// Staff-only stock rule messages on product pages.
 
 if (!defined('ABSPATH')) {
 	exit;
 }
 
+// Checks that debug is on and the user can manage WooCommerce.
 function vs_stock_debug_enabled(): bool
 {
 	return get_option('vs_stock_debug', 'no') === 'yes' && current_user_can('manage_woocommerce');
 }
 
+// Describes a product's rule, threshold and quantity.
 function vs_stock_debug_line(WC_Product $product): string
 {
 	if (!$product->managing_stock()) {
@@ -23,6 +26,7 @@ function vs_stock_debug_line(WC_Product $product): string
 	);
 }
 
+// Prints debug notices for a product and its variations.
 function vs_print_stock_debug(): void
 {
 	global $product;

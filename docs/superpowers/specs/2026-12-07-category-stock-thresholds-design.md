@@ -141,7 +141,7 @@ Mandated by the owner. The implementation plan and any review must hold the buil
 - Keep complexity to a minimum. Build only what this design asks for.
 - Separate concerns into files under `includes/` (for example: stock rules, status updates, recalculation, emails, settings, debug output).
 - Use small, clearly named functions. The rule deciding a product's limit lives in one place, used by status, emails and debug output.
-- Comment consistently and concisely using the `minimalist-code-commenting` skill (`.agents/skills/minimalist-code-commenting/SKILL.md`, in the folder above this repository). In short: no comments by default; comment only a non-obvious why; one line, two at most; no docblock paragraphs, section headers, change narration or commented-out code.
+- Comment consistently and concisely using the `minimalist-code-commenting` skill (`.agents/skills/minimalist-code-commenting/SKILL.md`, in the folder above this repository). The owner's additions override the skill's no-comments default: each include starts with a comment stating its purpose, and each function has a purpose comment, preferably one line. Otherwise comment only a non-obvious why; no docblock paragraphs, section headers, change narration or commented-out code.
 - Apply this to new and replaced code, including the replacement for `large_packet_stock.php`. Leave `wholesale_coupon.php` alone. Keep the WordPress plugin header.
 
 ## Left to the builder

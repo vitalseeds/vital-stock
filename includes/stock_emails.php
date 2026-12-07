@@ -1,9 +1,11 @@
 <?php
+// Holds back admin stock emails until a product reaches its threshold.
 
 if (!defined('ABSPATH')) {
 	exit;
 }
 
+// Decides whether a low or out of stock email is sent.
 function vs_filter_stock_email(bool $send, int $product_id): bool
 {
 	$product = wc_get_product($product_id);

@@ -1,9 +1,11 @@
 <?php
+// Sets stock status from the category thresholds when products are saved.
 
 if (!defined('ABSPATH')) {
 	exit;
 }
 
+// Returns the status a product should have, or null if its stock is not managed.
 function vs_expected_stock_status(WC_Product $product): ?string
 {
 	if (!$product->managing_stock()) {
@@ -17,6 +19,7 @@ function vs_expected_stock_status(WC_Product $product): ?string
 	);
 }
 
+// Sets that status on a product about to be saved.
 function vs_apply_stock_status(WC_Product $product): void
 {
 	$status = vs_expected_stock_status($product);

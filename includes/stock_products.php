@@ -1,4 +1,5 @@
 <?php
+// Reads products and options into the stock rules.
 
 if (!defined('ABSPATH')) {
 	exit;
@@ -6,6 +7,7 @@ if (!defined('ABSPATH')) {
 
 const VS_SEEDS_CATEGORY_ID = 276;
 
+// Checks whether a product is in Seeds or one of its subcategories.
 function vs_is_seed_product(WC_Product $product): bool
 {
 	// Categories are assigned to the parent, never to a variation.
@@ -21,6 +23,7 @@ function vs_is_seed_product(WC_Product $product): bool
 	return false;
 }
 
+// Returns the product's stock group.
 function vs_product_group(WC_Product $product): string
 {
 	return vs_stock_group(
@@ -31,6 +34,7 @@ function vs_product_group(WC_Product $product): string
 	);
 }
 
+// Returns the configured threshold for each group.
 function vs_stock_limits(): array
 {
 	return [
@@ -40,6 +44,7 @@ function vs_stock_limits(): array
 	];
 }
 
+// Returns the threshold that applies to a product.
 function vs_product_limit(WC_Product $product): int
 {
 	return vs_stock_limit(vs_product_group($product), vs_stock_limits());
