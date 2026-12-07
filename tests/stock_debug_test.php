@@ -5,10 +5,19 @@ foreach (['rules', 'products', 'debug'] as $part) {
 }
 
 $non_seed = fake_product(['id' => 1, 'quantity' => 3]);
-assert(vs_stock_debug_line($non_seed) === 'Stock debug (Vital Stock): non-seed, limit 0, 3 in stock');
+assert(vs_stock_debug_line($non_seed) === 'non-seed, limit 0, 3 in stock');
 
 $unmanaged = fake_product(['id' => 2, 'manage_stock' => false]);
-assert(vs_stock_debug_line($unmanaged) === 'Stock debug (Vital Stock): stock not managed');
+assert(vs_stock_debug_line($unmanaged) === 'stock not managed');
+
+$heading = '<strong>Stock debug (Vital Stock)</strong>';
+assert(vs_stock_debug_message($non_seed) === $heading . '<br>non-seed, limit 0, 3 in stock');
+
+fake_product(['id' => 11, 'type' => 'variation', 'name' => 'Shirt <S>', 'quantity' => 2]);
+$shirt = fake_product(['id' => 10, 'type' => 'variable', 'manage_stock' => false, 'children' => [11, 999]]);
+assert(vs_stock_debug_message($shirt) === $heading
+	. '<br>stock not managed'
+	. '<br>Shirt &lt;S&gt;: non-seed, limit 0, 2 in stock');
 
 foreach ([['yes', true, true], ['yes', false, false], ['no', true, false], ['no', false, false]] as [$option, $staff, $expected]) {
 	$options['vs_stock_debug'] = $option;

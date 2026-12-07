@@ -15,34 +15,37 @@ function vs_stock_debug_enabled(): bool
 function vs_stock_debug_line(WC_Product $product): string
 {
 	if (!$product->managing_stock()) {
-		return 'Stock debug (Vital Stock): stock not managed';
+		return 'stock not managed';
 	}
 
 	return sprintf(
-		'Stock debug (Vital Stock): %s, limit %d, %s in stock',
+		'%s, limit %d, %s in stock',
 		vs_product_group($product),
 		vs_product_limit($product),
 		(float) $product->get_stock_quantity()
 	);
 }
 
-// Prints debug notices for a product and its variations.
+// Builds one message covering a product and any variations.
+function vs_stock_debug_message(WC_Product $product): string
+{
+	$lines = ['<strong>Stock debug (Vital Stock)</strong>', vs_stock_debug_line($product)];
+	$children = $product->is_type('variable') ? $product->get_children() : [];
+
+	foreach (array_filter(array_map('wc_get_product', $children)) as $variation) {
+		$lines[] = esc_html($variation->get_name()) . ': ' . vs_stock_debug_line($variation);
+	}
+
+	return implode('<br>', $lines);
+}
+
+// Prints the debug notice on a product page.
 function vs_print_stock_debug(): void
 {
 	global $product;
 
-	if (!$product instanceof WC_Product || !vs_stock_debug_enabled()) {
-		return;
-	}
-
-	wc_print_notice(vs_stock_debug_line($product), 'notice');
-
-	if (!$product->is_type('variable')) {
-		return;
-	}
-
-	foreach (array_filter(array_map('wc_get_product', $product->get_children())) as $variation) {
-		wc_print_notice(esc_html($variation->get_name()) . ': ' . vs_stock_debug_line($variation), 'notice');
+	if ($product instanceof WC_Product && vs_stock_debug_enabled()) {
+		wc_print_notice(vs_stock_debug_message($product), 'notice');
 	}
 }
 add_action('woocommerce_before_single_product', 'vs_print_stock_debug');

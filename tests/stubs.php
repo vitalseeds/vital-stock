@@ -10,6 +10,7 @@ $product_terms = [];
 $term_ancestors = [];
 
 function add_action() {}
+function esc_html($text) { return htmlspecialchars($text, ENT_QUOTES); }
 function add_filter() {}
 function absint($value) { return abs((int) $value); }
 function get_option($name, $default = false) { global $options; return $options[$name] ?? $default; }
