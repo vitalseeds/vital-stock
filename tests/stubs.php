@@ -71,3 +71,7 @@ function as_enqueue_async_action($hook, $args = []) { global $scheduled; $schedu
 function as_unschedule_all_actions($hook) { global $unscheduled; $unscheduled[] = $hook; }
 function get_posts($args) { global $post_ids; return array_slice($post_ids, ($args['paged'] - 1) * $args['posts_per_page'], $args['posts_per_page']); }
 function get_post_type($id) { global $products; return isset($products[$id]) ? 'product' : 'post'; }
+
+$can_manage = false;
+
+function current_user_can($capability) { global $can_manage; return $capability === 'manage_woocommerce' && $can_manage; }
