@@ -1,0 +1,113 @@
+<?php
+
+if (!defined('ABSPATH')) {
+	exit;
+}
+
+function vs_inventory_settings(array $settings, string $section): array
+{
+	if ($section !== 'inventory') {
+		return $settings;
+	}
+
+	foreach ($settings as &$setting) {
+		if (($setting['id'] ?? '') === 'woocommerce_notify_no_stock_amount') {
+			$setting['desc'] = ($setting['desc'] ?? '') . ' With Vital Stock active, this applies to regular seed packets only.';
+		}
+	}
+	unset($setting);
+
+	return array_merge($settings, vs_stock_setting_fields());
+}
+add_filter('woocommerce_get_settings_products', 'vs_inventory_settings', 10, 2);
+
+function vs_stock_setting_fields(): array
+{
+	return [
+		['type' => 'title', 'id' => 'vs_stock_options', 'title' => 'Vital Stock'],
+		vs_threshold_field(
+			'vs_large_seed_stock_threshold',
+			'Large seed packet threshold',
+			'Seed variations of size "large" go out of stock at this quantity.',
+			'5'
+		),
+		vs_threshold_field(
+			'vs_non_seed_stock_threshold',
+			'Non-seed threshold',
+			'Products outside the Seeds category go out of stock at this quantity.',
+			'0'
+		),
+		[
+			'type'    => 'checkbox',
+			'id'      => 'vs_stock_debug',
+			'title'   => 'Stock debug messages',
+			'desc'    => 'Added by Vital Stock. Shows admins and shop managers which stock rule applies on product pages.',
+			'default' => 'no',
+		],
+		['type' => 'vs_recalculate_button', 'id' => 'vs_recalculate_stock'],
+		['type' => 'sectionend', 'id' => 'vs_stock_options'],
+	];
+}
+
+function vs_threshold_field(string $id, string $title, string $help, string $default): array
+{
+	return [
+		'type'              => 'number',
+		'id'                => $id,
+		'title'             => $title,
+		'desc'              => "Added by Vital Stock. $help If higher than the Out of stock threshold above, the out of stock email is sent late.",
+		'default'           => $default,
+		'custom_attributes' => ['min' => '0', 'step' => '1'],
+	];
+}
+
+function vs_sanitize_threshold($value, int $default): int
+{
+	$value = trim((string) $value);
+
+	return ctype_digit($value) ? (int) $value : $default;
+}
+
+function vs_sanitize_threshold_option($value, $option, $raw_value): int
+{
+	return vs_sanitize_threshold($raw_value, (int) $option['default']);
+}
+add_filter('woocommerce_admin_settings_sanitize_option_vs_large_seed_stock_threshold', 'vs_sanitize_threshold_option', 10, 3);
+add_filter('woocommerce_admin_settings_sanitize_option_vs_non_seed_stock_threshold', 'vs_sanitize_threshold_option', 10, 3);
+
+function vs_render_recalculate_button(): void
+{
+	$url = wp_nonce_url(admin_url('admin-post.php?action=vs_recalculate_stock'), 'vs_recalculate_stock');
+	?>
+	<tr>
+		<th scope="row">Stock statuses</th>
+		<td>
+			<a class="button" href="<?php echo esc_url($url); ?>">Recalculate now</a>
+			<p class="description">Added by Vital Stock. Reapplies the thresholds to all products in the background. Save any changes first.</p>
+		</td>
+	</tr>
+	<?php
+}
+add_action('woocommerce_admin_field_vs_recalculate_button', 'vs_render_recalculate_button');
+
+function vs_handle_recalculate_request(): void
+{
+	if (!current_user_can('manage_woocommerce')) {
+		wp_die('Unauthorized');
+	}
+	check_admin_referer('vs_recalculate_stock');
+
+	vs_start_stock_recalculation();
+
+	wp_safe_redirect(admin_url('admin.php?page=wc-settings&tab=products&section=inventory&vs_recalculation=started'));
+	exit;
+}
+add_action('admin_post_vs_recalculate_stock', 'vs_handle_recalculate_request');
+
+function vs_recalculation_notice(): void
+{
+	if (($_GET['vs_recalculation'] ?? '') === 'started') {
+		echo '<div class="notice notice-success"><p>Vital Stock: recalculation started.</p></div>';
+	}
+}
+add_action('admin_notices', 'vs_recalculation_notice');

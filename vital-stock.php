@@ -26,6 +26,7 @@ require_once __DIR__ . '/includes/stock_products.php';
 require_once __DIR__ . '/includes/stock_status.php';
 require_once __DIR__ . '/includes/stock_emails.php';
 require_once __DIR__ . '/includes/stock_recalculation.php';
+require_once __DIR__ . '/includes/stock_settings.php';
 
 // Load wholesale coupon functionality
 require_once __DIR__ . '/includes/wholesale_coupon.php';
