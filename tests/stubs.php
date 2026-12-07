@@ -62,3 +62,12 @@ function fake_product(array $props, array $terms = []): WC_Product
 
 	return $product;
 }
+
+$scheduled = [];
+$unscheduled = [];
+$post_ids = [];
+
+function as_enqueue_async_action($hook, $args = []) { global $scheduled; $scheduled[] = [$hook, $args]; }
+function as_unschedule_all_actions($hook) { global $unscheduled; $unscheduled[] = $hook; }
+function get_posts($args) { global $post_ids; return array_slice($post_ids, ($args['paged'] - 1) * $args['posts_per_page'], $args['posts_per_page']); }
+function get_post_type($id) { global $products; return isset($products[$id]) ? 'product' : 'post'; }
