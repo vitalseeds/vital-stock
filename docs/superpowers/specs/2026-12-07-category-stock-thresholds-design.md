@@ -134,8 +134,18 @@ Document the three rules, how a seed and a large packet are identified, each set
 - The WooCommerce behaviour described here was read from trunk source, not tested against the live version.
 - The repository has no automated tests or local WordPress setup.
 
+## Code quality (required)
+
+Mandated by the owner. The implementation plan and any review must hold the build to this.
+
+- Keep complexity to a minimum. Build only what this design asks for.
+- Separate concerns into files under `includes/` (for example: stock rules, status updates, recalculation, emails, settings, debug output).
+- Use small, clearly named functions. The rule deciding a product's limit lives in one place, used by status, emails and debug output.
+- Comment consistently and concisely using the `minimalist-code-commenting` skill (`.agents/skills/minimalist-code-commenting/SKILL.md`, in the folder above this repository). In short: no comments by default; comment only a non-obvious why; one line, two at most; no docblock paragraphs, section headers, change narration or commented-out code.
+- Apply this to new and replaced code, including the replacement for `large_packet_stock.php`. Leave `wholesale_coupon.php` alone. Keep the WordPress plugin header.
+
 ## Left to the builder
 
-- File layout, hook choices beyond those named, and batch size.
+- File names and function boundaries within the rules above, hook choices beyond those named, and batch size.
 - How to test. At least cover the rule decision, and give a manual checklist for a staging site: each row of the rules table at, above and below its limit; an order reducing stock; a restock; an API stock upload; shared stock at 10 and 11 with the large packet above and below 5; a category change; a settings change; debug on and off, as staff and as a shopper.
 - Verify in WooCommerce source before relying on: API saves, the settings filter, and that the live WooCommerce version syncs shared stock as described.
