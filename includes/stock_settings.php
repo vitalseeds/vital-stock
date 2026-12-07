@@ -59,7 +59,7 @@ function vs_threshold_field(string $id, string $title, string $help, string $def
 		'type'              => 'number',
 		'id'                => $id,
 		'title'             => $title,
-		'desc'              => "Added by Vital Stock. $help If higher than the Out of stock threshold above, the out of stock email is sent late.",
+		'desc'              => "$help (Added by Vital Stock plugin)",	
 		'default'           => $default,
 		'custom_attributes' => ['min' => '0', 'step' => '1'],
 	];
