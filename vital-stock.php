@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Vital Stock
  * Plugin URI: https://www.vitalseeds.com/
- * Description: Custom stock management for Vital Seeds - handles large packet stock thresholds and wholesale coupon auto-apply
+ * Description: Custom stock management for Vital Seeds - category stock thresholds and wholesale coupon auto-apply
  * Version: 1.0.0
  * Author: Vital Seeds
  * Author URI: https://www.vitalseeds.com/
@@ -21,8 +21,13 @@ if (!defined('ABSPATH')) {
 	exit;
 }
 
-// Load large packet stock management
-require_once __DIR__ . '/includes/large_packet_stock.php';
+require_once __DIR__ . '/includes/stock_rules.php';
+require_once __DIR__ . '/includes/stock_products.php';
+require_once __DIR__ . '/includes/stock_status.php';
+require_once __DIR__ . '/includes/stock_emails.php';
+require_once __DIR__ . '/includes/stock_recalculation.php';
+require_once __DIR__ . '/includes/stock_settings.php';
+require_once __DIR__ . '/includes/stock_debug.php';
 
 // Load wholesale coupon functionality
 require_once __DIR__ . '/includes/wholesale_coupon.php';
