@@ -75,6 +75,13 @@ function vs_sanitize_threshold_option($value, $option, $raw_value): int
 add_filter('woocommerce_admin_settings_sanitize_option_vs_large_seed_stock_threshold', 'vs_sanitize_threshold_option', 10, 3);
 add_filter('woocommerce_admin_settings_sanitize_option_vs_non_seed_stock_threshold', 'vs_sanitize_threshold_option', 10, 3);
 
+// A cleared box would read as 0 and recalculation would put low seed stock back on sale shop-wide.
+function vs_sanitize_core_threshold($value, $option, $raw_value): int
+{
+	return vs_sanitize_threshold($raw_value, absint(get_option('woocommerce_notify_no_stock_amount', 0)));
+}
+add_filter('woocommerce_admin_settings_sanitize_option_woocommerce_notify_no_stock_amount', 'vs_sanitize_core_threshold', 10, 3);
+
 function vs_render_recalculate_button(): void
 {
 	$url = wp_nonce_url(admin_url('admin-post.php?action=vs_recalculate_stock'), 'vs_recalculate_stock');

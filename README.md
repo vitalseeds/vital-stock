@@ -39,7 +39,7 @@ heading:
 | Recalculate now | | Reapplies thresholds to all products |
 
 The existing **Out of stock threshold** now applies to regular seed packets only,
-and its help text says so.
+and its help text says so. Clearing it keeps the previous value.
 
 ## Emails
 

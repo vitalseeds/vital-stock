@@ -24,6 +24,7 @@ Background actions can take a minute: WooCommerce → Status → Scheduled Actio
 | Change the Out of stock threshold and save | Regular seed statuses update |
 | Press Recalculate now | Notice shown; no stock emails; no drafts published |
 | Blank or negative value in a new threshold field | Reverts to the default |
+| Clear the Out of stock threshold and save | Previous value kept |
 | Debug on, as shop manager | Messages on simple and variable product pages |
 | Debug on, logged out and as a customer | No messages |
 | Debug off, as shop manager | No messages |
