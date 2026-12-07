@@ -98,7 +98,7 @@ function vs_render_recalculate_button(): void
 		<th scope="row">Stock statuses</th>
 		<td>
 			<a class="button" href="<?php echo esc_url($url); ?>">Recalculate now</a>
-			<p class="description">Reapplies the thresholds to all products in the background. Save any changes first.</p>
+			<p class="description">Checks every product with managed stock and corrects any in stock or out of stock status that does not match its threshold. Stock quantities are not changed. Runs in the background and may take a few minutes. Save any threshold changes first.</p>
 		</td>
 	</tr>
 	<?php
