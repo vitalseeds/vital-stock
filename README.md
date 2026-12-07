@@ -28,7 +28,7 @@ stock items" is on), even if large packets can still be bought on its page.
 
 ## Settings added to WooCommerce
 
-Under **WooCommerce → Settings → Products → Inventory**, below the "Vital Stock"
+Under **WooCommerce → Settings → Products → Inventory**, below the "Vital Stock (added by Vital Stock plugin)"
 heading:
 
 | Setting | Default | Effect |

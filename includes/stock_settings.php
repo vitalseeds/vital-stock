@@ -27,7 +27,7 @@ add_filter('woocommerce_get_settings_products', 'vs_inventory_settings', 10, 2);
 function vs_stock_setting_fields(): array
 {
 	return [
-		['type' => 'title', 'id' => 'vs_stock_options', 'title' => 'Vital Stock'],
+		['type' => 'title', 'id' => 'vs_stock_options', 'title' => 'Vital Stock (added by Vital Stock plugin)'],
 		vs_threshold_field(
 			'vs_large_seed_stock_threshold',
 			'Large seed packet threshold',
@@ -44,7 +44,7 @@ function vs_stock_setting_fields(): array
 			'type'    => 'checkbox',
 			'id'      => 'vs_stock_debug',
 			'title'   => 'Stock debug messages',
-			'desc'    => 'Added by Vital Stock. Shows admins and shop managers which stock rule applies on product pages.',
+			'desc'    => 'Shows admins and shop managers which stock rule applies on product pages.',
 			'default' => 'no',
 		],
 		['type' => 'vs_recalculate_button', 'id' => 'vs_recalculate_stock'],
@@ -59,7 +59,7 @@ function vs_threshold_field(string $id, string $title, string $help, string $def
 		'type'              => 'number',
 		'id'                => $id,
 		'title'             => $title,
-		'desc'              => "$help (Added by Vital Stock plugin)",	
+		'desc'              => $help,
 		'default'           => $default,
 		'custom_attributes' => ['min' => '0', 'step' => '1'],
 	];
@@ -98,7 +98,7 @@ function vs_render_recalculate_button(): void
 		<th scope="row">Stock statuses</th>
 		<td>
 			<a class="button" href="<?php echo esc_url($url); ?>">Recalculate now</a>
-			<p class="description">Added by Vital Stock. Reapplies the thresholds to all products in the background. Save any changes first.</p>
+			<p class="description">Reapplies the thresholds to all products in the background. Save any changes first.</p>
 		</td>
 	</tr>
 	<?php

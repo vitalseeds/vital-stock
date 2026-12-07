@@ -155,11 +155,10 @@ All managed products are recalculated on a threshold change, not just the affect
 
 - [ ] **Step 1: Write the failing test.** `vs_sanitize_threshold('', 5) === 5`; `('-3', 5) === 5`; `('0', 5) === 0`; `('7', 0) === 7`. `vs_inventory_settings` leaves other sections unchanged; for `inventory` it adds the three option IDs and appends to the core threshold's `desc`.
 - [ ] **Step 2:** Run it. Expected: fatal, missing function.
-- [ ] **Step 3:** Implement on filter `woocommerce_get_settings_products` (2 args). A `title` group named `Vital Stock`, then number fields (`min` 0, `step` 1), a checkbox, a `vs_recalculate_button` field and `sectionend`. Sanitise via `woocommerce_admin_settings_sanitize_option_{id}`. Exact copy:
-  - `Large seed packet threshold`: `Added by Vital Stock. Seed variations of size "large" go out of stock at this quantity.`
-  - `Non-seed threshold`: `Added by Vital Stock. Products outside the Seeds category go out of stock at this quantity.`
-  - Both number fields also say: `If higher than the Out of stock threshold above, the out of stock email is sent late.`
-  - `Stock debug messages`: `Added by Vital Stock. Shows admins and shop managers which stock rule applies on product pages.`
+- [ ] **Step 3:** Implement on filter `woocommerce_get_settings_products` (2 args). A `title` group named `Vital Stock (added by Vital Stock plugin)`, then number fields (`min` 0, `step` 1), a checkbox, a `vs_recalculate_button` field and `sectionend`. Sanitise via `woocommerce_admin_settings_sanitize_option_{id}`. Exact copy:
+  - `Large seed packet threshold`: `Seed variations of size "large" go out of stock at this quantity.`
+  - `Non-seed threshold`: `Products outside the Seeds category go out of stock at this quantity.`
+  - `Stock debug messages`: `Shows admins and shop managers which stock rule applies on product pages.`
   - Appended to `woocommerce_notify_no_stock_amount`: ` With Vital Stock active, this applies to regular seed packets only.`
 - [ ] **Step 4:** Add the button: render on `woocommerce_admin_field_vs_recalculate_button` as a nonced link, labelled `Recalculate now`, to `admin-post.php?action=vs_recalculate_stock`. The `admin_post_vs_recalculate_stock` handler checks `manage_woocommerce` and the nonce, starts recalculation and redirects back with a "recalculation started" notice.
 - [ ] **Step 5:** Run all tests and `php -l`. Expected: all `OK`, no syntax errors.

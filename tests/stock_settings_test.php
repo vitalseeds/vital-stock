@@ -25,4 +25,9 @@ assert(vs_sanitize_core_threshold('-3', [], '-3') === 10);
 assert(vs_sanitize_core_threshold('0', [], '0') === 0);
 assert(vs_sanitize_core_threshold('12', [], '12') === 12);
 
+assert($settings[1]['title'] === 'Vital Stock (added by Vital Stock plugin)');
+foreach (array_slice($settings, 1) as $field) {
+	assert(stripos($field['desc'] ?? '', 'Added by') === false);
+}
+
 echo "OK\n";

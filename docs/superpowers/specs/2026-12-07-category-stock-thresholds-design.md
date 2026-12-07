@@ -91,17 +91,17 @@ API uploads save through WooCommerce, so the status rules apply to them without 
 - Out of stock and low stock admin emails are held back while the quantity is above the product's limit (the current large packet behaviour, extended to non-seeds).
 - Result for non-seeds with defaults: an out of stock email at 0 and no low stock warning. The owner accepted this.
 - Regular seeds: WooCommerce behaviour unchanged.
-- Known limitation: WooCommerce only triggers the out of stock email at or below the core threshold. A large or non-seed limit set higher than the core threshold changes status at the right point but emails late. Say so in the help text **(call)**.
+- Known limitation: WooCommerce only triggers the out of stock email at or below the core threshold. A large or non-seed limit set higher than the core threshold changes status at the right point but emails late. Documented in the README, not the help text.
 
 ### Settings
 
-Location: WooCommerce > Settings > Products > Inventory, grouped under a "Vital Stock" subheading **(call: this is the attribution)**.
+Location: WooCommerce > Settings > Products > Inventory, grouped under a "Vital Stock (added by Vital Stock plugin)" subheading, which is the only attribution on the new fields.
 
 | Field | Default | Help text (draft) |
 |---|---|---|
-| Large seed packet threshold | 5 | Added by Vital Stock. Seed variations of size "large" go out of stock at this quantity. |
-| Non-seed threshold | 0 | Added by Vital Stock. Products outside the Seeds category go out of stock at this quantity. |
-| Stock debug messages | off | Added by Vital Stock. Shows admins and shop managers which stock rule applies on product pages. |
+| Large seed packet threshold | 5 | Seed variations of size "large" go out of stock at this quantity. |
+| Non-seed threshold | 0 | Products outside the Seeds category go out of stock at this quantity. |
+| Stock debug messages | off | Shows admins and shop managers which stock rule applies on product pages. |
 
 - Quantities are whole numbers of 0 or more.
 - Also extend the help text of the core "Out of stock threshold" to say that, with Vital Stock active, it applies to regular seed packets only **(call)**.
