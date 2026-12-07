@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Vital Stock
  * Plugin URI: https://www.vitalseeds.com/
- * Description: Custom stock management for Vital Seeds - handles large packet stock thresholds and wholesale coupon auto-apply
+ * Description: Custom stock management for Vital Seeds - category stock thresholds and wholesale coupon auto-apply
  * Version: 1.0.0
  * Author: Vital Seeds
  * Author URI: https://www.vitalseeds.com/
